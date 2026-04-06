@@ -1,0 +1,5214 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------------------< unlp.info.bd2:tp >--------------------------
+[INFO] Building Trabajo Practico 2024 0.0.1-SNAPSHOT
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[WARNING] The artifact org.hibernate:hibernate-core:jar:6.4.3.Final has been relocated to org.hibernate.orm:hibernate-core:jar:6.4.3.Final
+[WARNING] The artifact mysql:mysql-connector-java:jar:8.0.33 has been relocated to com.mysql:mysql-connector-j:jar:8.0.33: MySQL Connector/J artifacts moved to reverse-DNS compliant Maven 2+ coordinates.
+[INFO] 
+[INFO] --- clean:3.3.2:clean (default-clean) @ tp ---
+[INFO] Deleting C:\Users\MorgothAOE\Desktop\BD2\BD2-Tours\target
+[INFO] 
+[INFO] --- resources:3.3.1:resources (default-resources) @ tp ---
+[INFO] Copying 1 resource from src\main\resources to target\classes
+[INFO] Copying 0 resource from src\main\resources to target\classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ tp ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 20 source files with javac [debug release 17] to target\classes
+[INFO] 
+[INFO] --- resources:3.3.1:testResources (default-testResources) @ tp ---
+[INFO] skip non existing resourceDirectory C:\Users\MorgothAOE\Desktop\BD2\BD2-Tours\src\test\resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ tp ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 2 source files with javac [debug release 17] to target\test-classes
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ tp ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running unlp.info.bd2.ToursApplicationTests
+00:24:54.267 [main] INFO org.hibernate.Version -- HHH000412: Hibernate ORM core version 6.4.3.Final
+00:24:54.438 [main] INFO org.hibernate.cache.internal.RegionFactoryInitiator -- HHH000026: Second-level cache disabled
+00:24:55.201 [main] WARN org.hibernate.orm.deprecation -- HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+00:24:55.416 [main] WARN org.hibernate.boot.model.internal.EntityBinder -- HHH000457: Joined inheritance hierarchy [unlp.info.bd2.model.User] defined explicit @DiscriminatorColumn.  Legacy Hibernate behavior was to ignore the @DiscriminatorColumn.  However, as part of issue HHH-6911 we now apply the explicit @DiscriminatorColumn.  If you would prefer the legacy behavior, enable the `hibernate.discriminator.ignore_explicit_for_joined` setting (hibernate.discriminator.ignore_explicit_for_joined=true)
+00:24:57.642 [main] INFO org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator -- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    alter table driverusers 
+       drop 
+       foreign key FK9tkknrd7etcd6d0ea3vgxbijb
+Hibernate: 
+    alter table itemservices 
+       drop 
+       foreign key FKha9rn06ohxlsow32cmohk6t16
+Hibernate: 
+    alter table itemservices 
+       drop 
+       foreign key FKm8imd0ldr1jom0dim911oubjq
+Hibernate: 
+    alter table purchases 
+       drop 
+       foreign key FKbjg4kdytlkub4cjbgnqcox9an
+Hibernate: 
+    alter table purchases 
+       drop 
+       foreign key FKm0ndjymn9p747pfp4515pio8i
+Hibernate: 
+    alter table purchases 
+       drop 
+       foreign key FKpvmphu01wqu7r9ik1rekokip8
+Hibernate: 
+    alter table reviews 
+       drop 
+       foreign key FKtlbpgfgpje3g0do3xdmry3y9j
+Hibernate: 
+    alter table routes_driverusers 
+       drop 
+       foreign key FKsrvd971fhp86p5cnerdq75wlk
+Hibernate: 
+    alter table routes_driverusers 
+       drop 
+       foreign key FKsykohi5fbgp1gqks92wohwq36
+Hibernate: 
+    alter table routes_stops 
+       drop 
+       foreign key FKlhfbia4vtdsif8kfuhrh43vqm
+Hibernate: 
+    alter table routes_stops 
+       drop 
+       foreign key FKagsaag2xfr9ho5e5lkpwnv952
+Hibernate: 
+    alter table routes_tourguideusers 
+       drop 
+       foreign key FK3i61o5897cyph6gske13x8mxb
+Hibernate: 
+    alter table routes_tourguideusers 
+       drop 
+       foreign key FKiepdng12c2dt4x1rkbtwjyhe0
+Hibernate: 
+    alter table services 
+       drop 
+       foreign key FK926vjhlms2wvln7n2g5eqhf7s
+Hibernate: 
+    alter table tourguideusers 
+       drop 
+       foreign key FKhwvqm1xd71qdmcpjolpmu43xn
+Hibernate: 
+    drop table if exists driverusers
+Hibernate: 
+    drop table if exists itemservices
+Hibernate: 
+    drop table if exists purchases
+Hibernate: 
+    drop table if exists reviews
+Hibernate: 
+    drop table if exists routes
+Hibernate: 
+    drop table if exists routes_driverusers
+Hibernate: 
+    drop table if exists routes_stops
+Hibernate: 
+    drop table if exists routes_tourguideusers
+Hibernate: 
+    drop table if exists services
+Hibernate: 
+    drop table if exists stops
+Hibernate: 
+    drop table if exists supliers
+Hibernate: 
+    drop table if exists tourguideusers
+Hibernate: 
+    drop table if exists users
+Hibernate: 
+    create table driverusers (
+        user_id bigint not null,
+        expedient varchar(32) not null,
+        primary key (user_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table itemservices (
+        quantity integer not null,
+        itemservice_id bigint not null auto_increment,
+        purchases_id bigint,
+        services_id bigint,
+        primary key (itemservice_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table purchases (
+        totalPrice float(23) not null,
+        date datetime(6) not null,
+        purchase_id bigint not null auto_increment,
+        review_id bigint,
+        route_route_id bigint,
+        user_id bigint,
+        code varchar(32) not null,
+        primary key (purchase_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table reviews (
+        rating integer not null,
+        purchase_id bigint,
+        review_id bigint not null auto_increment,
+        comment varchar(96) not null,
+        primary key (review_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table routes (
+        maxnumberusers integer not null,
+        price float(23) not null,
+        totalkm float(23) not null,
+        route_id bigint not null auto_increment,
+        name varchar(32),
+        primary key (route_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table routes_driverusers (
+        driveruser_id bigint not null,
+        route_id bigint not null
+    ) engine=InnoDB
+Hibernate: 
+    create table routes_stops (
+        route_id bigint not null,
+        stop_id bigint not null
+    ) engine=InnoDB
+Hibernate: 
+    create table routes_tourguideusers (
+        route_id bigint not null,
+        tourguideuser_id bigint not null
+    ) engine=InnoDB
+Hibernate: 
+    create table services (
+        price float(23),
+        service_id bigint not null auto_increment,
+        supliers_id bigint,
+        name varchar(32),
+        description varchar(64),
+        primary key (service_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table stops (
+        stop_id bigint not null auto_increment,
+        name varchar(64) not null,
+        description varchar(256),
+        primary key (stop_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table supliers (
+        supplier_id bigint not null auto_increment,
+        authorizationNumber varchar(32),
+        businessName varchar(32),
+        primary key (supplier_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table tourguideusers (
+        user_id bigint not null,
+        education varchar(32),
+        primary key (user_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table users (
+        active bit not null,
+        birthdate datetime(6),
+        user_id bigint not null auto_increment,
+        user_type varchar(31) not null,
+        name varchar(32),
+        password varchar(32) not null,
+        phoneNumber varchar(32),
+        username varchar(32) not null,
+        email varchar(64),
+        primary key (user_id)
+    ) engine=InnoDB
+Hibernate: 
+    alter table purchases 
+       add constraint UK_ndh5qwo3ro92g4qebglqi1kvd unique (review_id)
+Hibernate: 
+    alter table purchases 
+       add constraint UK_idp67y8emgudwcvj94r8chpf4 unique (code)
+Hibernate: 
+    alter table reviews 
+       add constraint UK_jfd0ugmaq72ipi087g9f158hs unique (purchase_id)
+Hibernate: 
+    alter table stops 
+       add constraint UK_fps6rg8wq2ffrfbdy537c70c1 unique (name)
+Hibernate: 
+    alter table users 
+       add constraint UK_r43af9ap4edm43mmtq01oddj6 unique (username)
+Hibernate: 
+    alter table driverusers 
+       add constraint FK9tkknrd7etcd6d0ea3vgxbijb 
+       foreign key (user_id) 
+       references users (user_id)
+Hibernate: 
+    alter table itemservices 
+       add constraint FKha9rn06ohxlsow32cmohk6t16 
+       foreign key (purchases_id) 
+       references purchases (purchase_id)
+Hibernate: 
+    alter table itemservices 
+       add constraint FKm8imd0ldr1jom0dim911oubjq 
+       foreign key (services_id) 
+       references services (service_id)
+Hibernate: 
+    alter table purchases 
+       add constraint FKbjg4kdytlkub4cjbgnqcox9an 
+       foreign key (route_route_id) 
+       references routes (route_id)
+Hibernate: 
+    alter table purchases 
+       add constraint FKm0ndjymn9p747pfp4515pio8i 
+       foreign key (user_id) 
+       references users (user_id)
+Hibernate: 
+    alter table purchases 
+       add constraint FKpvmphu01wqu7r9ik1rekokip8 
+       foreign key (review_id) 
+       references reviews (purchase_id)
+Hibernate: 
+    alter table reviews 
+       add constraint FKtlbpgfgpje3g0do3xdmry3y9j 
+       foreign key (purchase_id) 
+       references purchases (purchase_id)
+Hibernate: 
+    alter table routes_driverusers 
+       add constraint FKsrvd971fhp86p5cnerdq75wlk 
+       foreign key (driveruser_id) 
+       references driverusers (user_id)
+Hibernate: 
+    alter table routes_driverusers 
+       add constraint FKsykohi5fbgp1gqks92wohwq36 
+       foreign key (route_id) 
+       references routes (route_id)
+Hibernate: 
+    alter table routes_stops 
+       add constraint FKlhfbia4vtdsif8kfuhrh43vqm 
+       foreign key (stop_id) 
+       references stops (stop_id)
+Hibernate: 
+    alter table routes_stops 
+       add constraint FKagsaag2xfr9ho5e5lkpwnv952 
+       foreign key (route_id) 
+       references routes (route_id)
+Hibernate: 
+    alter table routes_tourguideusers 
+       add constraint FK3i61o5897cyph6gske13x8mxb 
+       foreign key (tourguideuser_id) 
+       references tourguideusers (user_id)
+Hibernate: 
+    alter table routes_tourguideusers 
+       add constraint FKiepdng12c2dt4x1rkbtwjyhe0 
+       foreign key (route_id) 
+       references routes (route_id)
+Hibernate: 
+    alter table services 
+       add constraint FK926vjhlms2wvln7n2g5eqhf7s 
+       foreign key (supliers_id) 
+       references supliers (supplier_id)
+Hibernate: 
+    alter table tourguideusers 
+       add constraint FKhwvqm1xd71qdmcpjolpmu43xn 
+       foreign key (user_id) 
+       references users (user_id)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    where
+        p1_0.code=?
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'DriverUser')
+Hibernate: 
+    insert 
+    into
+        driverusers
+        (expedient, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'TourGuideUser')
+Hibernate: 
+    insert 
+    into
+        tourguideusers
+        (education, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_1.user_id,
+        u1_2.education,
+        u1_2.user_id 
+    from
+        users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id 
+    where
+        u1_0.username=?
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'DriverUser')
+Hibernate: 
+    insert 
+    into
+        driverusers
+        (expedient, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'DriverUser')
+Hibernate: 
+    insert 
+    into
+        driverusers
+        (expedient, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'TourGuideUser')
+Hibernate: 
+    insert 
+    into
+        tourguideusers
+        (education, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        du1_0.user_id,
+        du1_1.active,
+        du1_1.birthdate,
+        du1_1.email,
+        du1_1.name,
+        du1_1.password,
+        du1_1.phoneNumber,
+        du1_1.user_id,
+        du1_1.username,
+        du1_0.expedient 
+    from
+        driverusers du1_0 
+    join
+        users du1_1 
+            on du1_0.user_id=du1_1.user_id 
+    where
+        du1_1.username=?
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    where
+        p1_0.code=?
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    where
+        p1_0.code=?
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        s1_0.stop_id,
+        s1_0.description,
+        s1_0.name 
+    from
+        stops s1_0 
+    where
+        s1_0.name like concat(?, '%') escape ''
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    select
+        s1_0.supplier_id,
+        s1_0.authorizationNumber,
+        s1_0.businessName 
+    from
+        supliers s1_0 
+    where
+        s1_0.authorizationNumber=?
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'DriverUser')
+Hibernate: 
+    insert 
+    into
+        driverusers
+        (expedient, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_1.user_id,
+        u1_2.education,
+        u1_2.user_id 
+    from
+        users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_1.user_id,
+        u1_2.education,
+        u1_2.user_id 
+    from
+        users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id 
+    where
+        u1_0.username=?
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    select
+        s1_0.service_id,
+        s1_0.description,
+        s1_0.name,
+        s1_0.price,
+        s2_0.supplier_id,
+        s2_0.authorizationNumber,
+        s2_0.businessName 
+    from
+        services s1_0 
+    left join
+        supliers s2_0 
+            on s2_0.supplier_id=s1_0.supliers_id 
+    where
+        s1_0.service_id=?
+[ERROR] Tests run: 10, Failures: 5, Errors: 4, Skipped: 0, Time elapsed: 9.665 s <<< FAILURE! -- in unlp.info.bd2.ToursApplicationTests
+[ERROR] unlp.info.bd2.ToursApplicationTests.addReviewToPurchaseTest -- Time elapsed: 1.650 s <<< ERROR!
+jakarta.persistence.NoResultException: No result found for query [from Purchase p where p.code = :pcode]
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResult(AbstractSelectionQuery.java:567)
+	at unlp.info.bd2.repositories.ToursRepository.getPurchaseByCode(ToursRepository.java:107)
+	at unlp.info.bd2.services.ToursServiceImpl.getPurchaseByCode(ToursServiceImpl.java:175)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:351)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:123)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:391)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:220)
+	at jdk.proxy2/jdk.proxy2.$Proxy81.getPurchaseByCode(Unknown Source)
+	at unlp.info.bd2.ToursApplicationTests.addReviewToPurchaseTest(ToursApplicationTests.java:285)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursApplicationTests.createAndGetUserTest -- Time elapsed: 0.055 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at unlp.info.bd2.ToursApplicationTests.createAndGetUserTest(ToursApplicationTests.java:75)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursApplicationTests.assignWorkersToRoutesTest -- Time elapsed: 0.045 s <<< ERROR!
+jakarta.persistence.NoResultException: No result found for query [FROM DriverUser d WHERE d.username = :username]
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResult(AbstractSelectionQuery.java:567)
+	at unlp.info.bd2.repositories.ToursRepository.getDriverByUsername(ToursRepository.java:96)
+	at unlp.info.bd2.services.ToursServiceImpl.assignDriverByUsername(ToursServiceImpl.java:94)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:351)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:123)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:391)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:220)
+	at jdk.proxy2/jdk.proxy2.$Proxy81.assignDriverByUsername(Unknown Source)
+	at unlp.info.bd2.ToursApplicationTests.assignWorkersToRoutesTest(ToursApplicationTests.java:155)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursApplicationTests.createAndGetPurchaseTest -- Time elapsed: 0.060 s <<< ERROR!
+jakarta.persistence.NoResultException: No result found for query [from Purchase p where p.code = :pcode]
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResult(AbstractSelectionQuery.java:567)
+	at unlp.info.bd2.repositories.ToursRepository.getPurchaseByCode(ToursRepository.java:107)
+	at unlp.info.bd2.services.ToursServiceImpl.getPurchaseByCode(ToursServiceImpl.java:175)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:351)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:123)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:391)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:220)
+	at jdk.proxy2/jdk.proxy2.$Proxy81.getPurchaseByCode(Unknown Source)
+	at unlp.info.bd2.ToursApplicationTests.createAndGetPurchaseTest(ToursApplicationTests.java:239)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursApplicationTests.removePurchaseAndItems -- Time elapsed: 0.046 s <<< ERROR!
+jakarta.persistence.NoResultException: No result found for query [from Purchase p where p.code = :pcode]
+	at org.hibernate.query.spi.AbstractSelectionQuery.getSingleResult(AbstractSelectionQuery.java:567)
+	at unlp.info.bd2.repositories.ToursRepository.getPurchaseByCode(ToursRepository.java:107)
+	at unlp.info.bd2.services.ToursServiceImpl.getPurchaseByCode(ToursServiceImpl.java:175)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:351)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:123)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:391)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:220)
+	at jdk.proxy2/jdk.proxy2.$Proxy81.getPurchaseByCode(Unknown Source)
+	at unlp.info.bd2.ToursApplicationTests.removePurchaseAndItems(ToursApplicationTests.java:270)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursApplicationTests.createAndGetRoutesAndStopsTest -- Time elapsed: 0.136 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2> but was: <0>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at unlp.info.bd2.ToursApplicationTests.createAndGetRoutesAndStopsTest(ToursApplicationTests.java:118)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursApplicationTests.createAndGetSupplierAndService -- Time elapsed: 0.022 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at unlp.info.bd2.ToursApplicationTests.createAndGetSupplierAndService(ToursApplicationTests.java:186)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursApplicationTests.updateUserTest -- Time elapsed: 0.026 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at unlp.info.bd2.ToursApplicationTests.updateUserTest(ToursApplicationTests.java:105)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursApplicationTests.deleteUserTest -- Time elapsed: 0.012 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <true> but was: <false>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertTrue.failNotTrue(AssertTrue.java:63)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:36)
+	at org.junit.jupiter.api.AssertTrue.assertTrue(AssertTrue.java:31)
+	at org.junit.jupiter.api.Assertions.assertTrue(Assertions.java:183)
+	at unlp.info.bd2.ToursApplicationTests.deleteUserTest(ToursApplicationTests.java:297)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] Running unlp.info.bd2.ToursQuerysTests
+00:25:02.249 [main] INFO org.hibernate.cache.internal.RegionFactoryInitiator -- HHH000026: Second-level cache disabled
+00:25:02.272 [main] WARN org.hibernate.orm.deprecation -- HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+00:25:02.278 [main] WARN org.hibernate.boot.model.internal.EntityBinder -- HHH000457: Joined inheritance hierarchy [unlp.info.bd2.model.User] defined explicit @DiscriminatorColumn.  Legacy Hibernate behavior was to ignore the @DiscriminatorColumn.  However, as part of issue HHH-6911 we now apply the explicit @DiscriminatorColumn.  If you would prefer the legacy behavior, enable the `hibernate.discriminator.ignore_explicit_for_joined` setting (hibernate.discriminator.ignore_explicit_for_joined=true)
+00:25:02.550 [main] INFO org.hibernate.engine.transaction.jta.platform.internal.JtaPlatformInitiator -- HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: 
+    alter table driverusers 
+       drop 
+       foreign key FK9tkknrd7etcd6d0ea3vgxbijb
+Hibernate: 
+    alter table itemservices 
+       drop 
+       foreign key FKha9rn06ohxlsow32cmohk6t16
+Hibernate: 
+    alter table itemservices 
+       drop 
+       foreign key FKm8imd0ldr1jom0dim911oubjq
+Hibernate: 
+    alter table purchases 
+       drop 
+       foreign key FKbjg4kdytlkub4cjbgnqcox9an
+Hibernate: 
+    alter table purchases 
+       drop 
+       foreign key FKm0ndjymn9p747pfp4515pio8i
+Hibernate: 
+    alter table purchases 
+       drop 
+       foreign key FKpvmphu01wqu7r9ik1rekokip8
+Hibernate: 
+    alter table reviews 
+       drop 
+       foreign key FKtlbpgfgpje3g0do3xdmry3y9j
+Hibernate: 
+    alter table routes_driverusers 
+       drop 
+       foreign key FKsrvd971fhp86p5cnerdq75wlk
+Hibernate: 
+    alter table routes_driverusers 
+       drop 
+       foreign key FKsykohi5fbgp1gqks92wohwq36
+Hibernate: 
+    alter table routes_stops 
+       drop 
+       foreign key FKlhfbia4vtdsif8kfuhrh43vqm
+Hibernate: 
+    alter table routes_stops 
+       drop 
+       foreign key FKagsaag2xfr9ho5e5lkpwnv952
+Hibernate: 
+    alter table routes_tourguideusers 
+       drop 
+       foreign key FK3i61o5897cyph6gske13x8mxb
+Hibernate: 
+    alter table routes_tourguideusers 
+       drop 
+       foreign key FKiepdng12c2dt4x1rkbtwjyhe0
+Hibernate: 
+    alter table services 
+       drop 
+       foreign key FK926vjhlms2wvln7n2g5eqhf7s
+Hibernate: 
+    alter table tourguideusers 
+       drop 
+       foreign key FKhwvqm1xd71qdmcpjolpmu43xn
+Hibernate: 
+    drop table if exists driverusers
+Hibernate: 
+    drop table if exists itemservices
+Hibernate: 
+    drop table if exists purchases
+Hibernate: 
+    drop table if exists reviews
+Hibernate: 
+    drop table if exists routes
+Hibernate: 
+    drop table if exists routes_driverusers
+Hibernate: 
+    drop table if exists routes_stops
+Hibernate: 
+    drop table if exists routes_tourguideusers
+Hibernate: 
+    drop table if exists services
+Hibernate: 
+    drop table if exists stops
+Hibernate: 
+    drop table if exists supliers
+Hibernate: 
+    drop table if exists tourguideusers
+Hibernate: 
+    drop table if exists users
+Hibernate: 
+    create table driverusers (
+        user_id bigint not null,
+        expedient varchar(32) not null,
+        primary key (user_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table itemservices (
+        quantity integer not null,
+        itemservice_id bigint not null auto_increment,
+        purchases_id bigint,
+        services_id bigint,
+        primary key (itemservice_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table purchases (
+        totalPrice float(23) not null,
+        date datetime(6) not null,
+        purchase_id bigint not null auto_increment,
+        review_id bigint,
+        route_route_id bigint,
+        user_id bigint,
+        code varchar(32) not null,
+        primary key (purchase_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table reviews (
+        rating integer not null,
+        purchase_id bigint,
+        review_id bigint not null auto_increment,
+        comment varchar(96) not null,
+        primary key (review_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table routes (
+        maxnumberusers integer not null,
+        price float(23) not null,
+        totalkm float(23) not null,
+        route_id bigint not null auto_increment,
+        name varchar(32),
+        primary key (route_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table routes_driverusers (
+        driveruser_id bigint not null,
+        route_id bigint not null
+    ) engine=InnoDB
+Hibernate: 
+    create table routes_stops (
+        route_id bigint not null,
+        stop_id bigint not null
+    ) engine=InnoDB
+Hibernate: 
+    create table routes_tourguideusers (
+        route_id bigint not null,
+        tourguideuser_id bigint not null
+    ) engine=InnoDB
+Hibernate: 
+    create table services (
+        price float(23),
+        service_id bigint not null auto_increment,
+        supliers_id bigint,
+        name varchar(32),
+        description varchar(64),
+        primary key (service_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table stops (
+        stop_id bigint not null auto_increment,
+        name varchar(64) not null,
+        description varchar(256),
+        primary key (stop_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table supliers (
+        supplier_id bigint not null auto_increment,
+        authorizationNumber varchar(32),
+        businessName varchar(32),
+        primary key (supplier_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table tourguideusers (
+        user_id bigint not null,
+        education varchar(32),
+        primary key (user_id)
+    ) engine=InnoDB
+Hibernate: 
+    create table users (
+        active bit not null,
+        birthdate datetime(6),
+        user_id bigint not null auto_increment,
+        user_type varchar(31) not null,
+        name varchar(32),
+        password varchar(32) not null,
+        phoneNumber varchar(32),
+        username varchar(32) not null,
+        email varchar(64),
+        primary key (user_id)
+    ) engine=InnoDB
+Hibernate: 
+    alter table purchases 
+       add constraint UK_ndh5qwo3ro92g4qebglqi1kvd unique (review_id)
+Hibernate: 
+    alter table purchases 
+       add constraint UK_idp67y8emgudwcvj94r8chpf4 unique (code)
+Hibernate: 
+    alter table reviews 
+       add constraint UK_jfd0ugmaq72ipi087g9f158hs unique (purchase_id)
+Hibernate: 
+    alter table stops 
+       add constraint UK_fps6rg8wq2ffrfbdy537c70c1 unique (name)
+Hibernate: 
+    alter table users 
+       add constraint UK_r43af9ap4edm43mmtq01oddj6 unique (username)
+Hibernate: 
+    alter table driverusers 
+       add constraint FK9tkknrd7etcd6d0ea3vgxbijb 
+       foreign key (user_id) 
+       references users (user_id)
+Hibernate: 
+    alter table itemservices 
+       add constraint FKha9rn06ohxlsow32cmohk6t16 
+       foreign key (purchases_id) 
+       references purchases (purchase_id)
+Hibernate: 
+    alter table itemservices 
+       add constraint FKm8imd0ldr1jom0dim911oubjq 
+       foreign key (services_id) 
+       references services (service_id)
+Hibernate: 
+    alter table purchases 
+       add constraint FKbjg4kdytlkub4cjbgnqcox9an 
+       foreign key (route_route_id) 
+       references routes (route_id)
+Hibernate: 
+    alter table purchases 
+       add constraint FKm0ndjymn9p747pfp4515pio8i 
+       foreign key (user_id) 
+       references users (user_id)
+Hibernate: 
+    alter table purchases 
+       add constraint FKpvmphu01wqu7r9ik1rekokip8 
+       foreign key (review_id) 
+       references reviews (purchase_id)
+Hibernate: 
+    alter table reviews 
+       add constraint FKtlbpgfgpje3g0do3xdmry3y9j 
+       foreign key (purchase_id) 
+       references purchases (purchase_id)
+Hibernate: 
+    alter table routes_driverusers 
+       add constraint FKsrvd971fhp86p5cnerdq75wlk 
+       foreign key (driveruser_id) 
+       references driverusers (user_id)
+Hibernate: 
+    alter table routes_driverusers 
+       add constraint FKsykohi5fbgp1gqks92wohwq36 
+       foreign key (route_id) 
+       references routes (route_id)
+Hibernate: 
+    alter table routes_stops 
+       add constraint FKlhfbia4vtdsif8kfuhrh43vqm 
+       foreign key (stop_id) 
+       references stops (stop_id)
+Hibernate: 
+    alter table routes_stops 
+       add constraint FKagsaag2xfr9ho5e5lkpwnv952 
+       foreign key (route_id) 
+       references routes (route_id)
+Hibernate: 
+    alter table routes_tourguideusers 
+       add constraint FK3i61o5897cyph6gske13x8mxb 
+       foreign key (tourguideuser_id) 
+       references tourguideusers (user_id)
+Hibernate: 
+    alter table routes_tourguideusers 
+       add constraint FKiepdng12c2dt4x1rkbtwjyhe0 
+       foreign key (route_id) 
+       references routes (route_id)
+Hibernate: 
+    alter table services 
+       add constraint FK926vjhlms2wvln7n2g5eqhf7s 
+       foreign key (supliers_id) 
+       references supliers (supplier_id)
+Hibernate: 
+    alter table tourguideusers 
+       add constraint FKhwvqm1xd71qdmcpjolpmu43xn 
+       foreign key (user_id) 
+       references users (user_id)
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        supliers
+        (authorizationNumber, businessName) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        services
+        (description, name, price, supliers_id) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        stops
+        (description, name) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'User')
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'DriverUser')
+Hibernate: 
+    insert 
+    into
+        driverusers
+        (expedient, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'DriverUser')
+Hibernate: 
+    insert 
+    into
+        driverusers
+        (expedient, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'DriverUser')
+Hibernate: 
+    insert 
+    into
+        driverusers
+        (expedient, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'DriverUser')
+Hibernate: 
+    insert 
+    into
+        driverusers
+        (expedient, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'TourGuideUser')
+Hibernate: 
+    insert 
+    into
+        tourguideusers
+        (education, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'TourGuideUser')
+Hibernate: 
+    insert 
+    into
+        tourguideusers
+        (education, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'TourGuideUser')
+Hibernate: 
+    insert 
+    into
+        tourguideusers
+        (education, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        users
+        (active, birthdate, email, name, password, phoneNumber, username, user_type) 
+    values
+        (?, ?, ?, ?, ?, ?, ?, 'TourGuideUser')
+Hibernate: 
+    insert 
+    into
+        tourguideusers
+        (education, user_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        routes
+        (maxnumberusers, name, price, totalkm) 
+    values
+        (?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        purchases
+        (code, date, review_id, route_route_id, totalPrice, user_id) 
+    values
+        (?, ?, ?, ?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        itemservices
+        (purchases_id, quantity, services_id) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    insert 
+    into
+        reviews
+        (comment, purchase_id, rating) 
+    values
+        (?, ?, ?)
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    update
+        purchases 
+    set
+        code=?,
+        date=?,
+        review_id=?,
+        route_route_id=?,
+        totalPrice=?,
+        user_id=? 
+    where
+        purchase_id=?
+Hibernate: 
+    insert 
+    into
+        routes_driverusers
+        (route_id, driveruser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_driverusers
+        (route_id, driveruser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_tourguideusers
+        (route_id, tourguideuser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_driverusers
+        (route_id, driveruser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_driverusers
+        (route_id, driveruser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_tourguideusers
+        (route_id, tourguideuser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_tourguideusers
+        (route_id, tourguideuser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_driverusers
+        (route_id, driveruser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_tourguideusers
+        (route_id, tourguideuser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_driverusers
+        (route_id, driveruser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_tourguideusers
+        (route_id, tourguideuser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_tourguideusers
+        (route_id, tourguideuser_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    insert 
+    into
+        routes_stops
+        (route_id, stop_id) 
+    values
+        (?, ?)
+Hibernate: 
+    select
+        r1_0.route_id,
+        r1_0.maxnumberusers,
+        r1_0.name,
+        r1_0.price,
+        r1_0.totalkm 
+    from
+        routes r1_0 
+    where
+        not exists(select
+            1 
+        from
+            purchases p1_0 
+        where
+            p1_0.route_route_id=r1_0.route_id)
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    left join
+        users u1_0 
+            on u1_0.user_id=p1_0.user_id 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    left join
+        users u1_0 
+            on u1_0.user_id=p1_0.user_id 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    left join
+        users u1_0 
+            on u1_0.user_id=p1_0.user_id 
+    where
+        u1_0.username=?
+Hibernate: 
+    select
+        s1_0.stop_id,
+        s1_0.description,
+        s1_0.name 
+    from
+        stops s1_0 
+    where
+        s1_0.name like concat(?, '%') escape ''
+Hibernate: 
+    select
+        s1_0.stop_id,
+        s1_0.description,
+        s1_0.name 
+    from
+        stops s1_0 
+    where
+        s1_0.name like concat(?, '%') escape ''
+Hibernate: 
+    select
+        s1_0.stop_id,
+        s1_0.description,
+        s1_0.name 
+    from
+        stops s1_0 
+    where
+        s1_0.name like concat(?, '%') escape ''
+Hibernate: 
+    select
+        s1_0.service_id,
+        s1_0.description,
+        s1_0.name,
+        s1_0.price,
+        s1_0.supliers_id 
+    from
+        services s1_0 
+    left join
+        itemservices isl1_0 
+            on s1_0.service_id=isl1_0.services_id 
+    where
+        isl1_0.purchases_id is null 
+    limit
+        ?
+Hibernate: 
+    select
+        s1_0.supplier_id,
+        s1_0.authorizationNumber,
+        s1_0.businessName 
+    from
+        supliers s1_0 
+    where
+        s1_0.supplier_id=?
+Hibernate: 
+    select
+        count(*) 
+    from
+        routes r1_0 
+    left join
+        routes_stops s1_0 
+            on r1_0.route_id=s1_0.route_id 
+    group by
+        r1_0.route_id 
+    order by
+        count(*) desc 
+    limit
+        ?, ?
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    join
+        itemservices isl1_0 
+            on p1_0.purchase_id=isl1_0.purchases_id 
+    group by
+        p1_0.purchase_id 
+    order by
+        p1_0.totalPrice desc 
+    limit
+        ?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.route_id,
+        r1_0.maxnumberusers,
+        r1_0.name,
+        r1_0.price,
+        r1_0.totalkm 
+    from
+        routes r1_0 
+    where
+        r1_0.route_id=?
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id 
+    from
+        users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id 
+    where
+        u1_0.user_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        s1_0.supplier_id,
+        s1_0.authorizationNumber,
+        s1_0.businessName 
+    from
+        supliers s1_0 
+    left join
+        services s2_0 
+            on s1_0.supplier_id=s2_0.supliers_id 
+    left join
+        itemservices isl1_0 
+            on s2_0.service_id=isl1_0.services_id 
+    group by
+        s1_0.supplier_id 
+    order by
+        count(isl1_0.purchases_id) desc 
+    limit
+        ?
+Hibernate: 
+    select
+        s1_0.supplier_id,
+        s1_0.authorizationNumber,
+        s1_0.businessName 
+    from
+        supliers s1_0 
+    left join
+        services s2_0 
+            on s1_0.supplier_id=s2_0.supliers_id 
+    left join
+        itemservices isl1_0 
+            on s2_0.service_id=isl1_0.services_id 
+    group by
+        s1_0.supplier_id 
+    order by
+        count(isl1_0.purchases_id) desc 
+    limit
+        ?
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_1.user_id,
+        u1_2.education,
+        u1_2.user_id 
+    from
+        purchases p1_0 
+    join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    group by
+        u1_0.user_id 
+    order by
+        count(u1_0.user_id) desc 
+    limit
+        ?
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_1.user_id,
+        u1_2.education,
+        u1_2.user_id 
+    from
+        users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id 
+    join
+        purchases pl1_0 
+            on u1_0.user_id=pl1_0.user_id 
+    where
+        pl1_0.totalPrice>=?
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_1.user_id,
+        u1_2.education,
+        u1_2.user_id 
+    from
+        users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id 
+    join
+        purchases pl1_0 
+            on u1_0.user_id=pl1_0.user_id 
+    where
+        pl1_0.totalPrice>=?
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_1.user_id,
+        u1_2.education,
+        u1_2.user_id 
+    from
+        users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id 
+    join
+        purchases pl1_0 
+            on u1_0.user_id=pl1_0.user_id 
+    where
+        pl1_0.totalPrice>=?
+Hibernate: 
+    select
+        s1_0.service_id,
+        s1_0.description,
+        s1_0.name,
+        s1_0.price,
+        s1_0.supliers_id 
+    from
+        services s1_0 
+    left join
+        itemservices isl1_0 
+            on s1_0.service_id=isl1_0.services_id 
+    group by
+        s1_0.service_id 
+    order by
+        count(isl1_0.purchases_id) desc 
+    limit
+        ?
+Hibernate: 
+    select
+        s1_0.supplier_id,
+        s1_0.authorizationNumber,
+        s1_0.businessName 
+    from
+        supliers s1_0 
+    where
+        s1_0.supplier_id=?
+Hibernate: 
+    select
+        distinct tgu1_0.user_id,
+        tgu1_1.active,
+        tgu1_1.birthdate,
+        tgu1_1.email,
+        tgu1_1.name,
+        tgu1_1.password,
+        tgu1_1.phoneNumber,
+        tgu1_1.user_id,
+        tgu1_1.username,
+        tgu1_0.education 
+    from
+        tourguideusers tgu1_0 
+    join
+        users tgu1_1 
+            on tgu1_0.user_id=tgu1_1.user_id 
+    join
+        routes_tourguideusers r1_0 
+            on tgu1_0.user_id=r1_0.tourguideuser_id 
+    join
+        purchases p1_0 
+            on r1_0.route_id=p1_0.route_route_id 
+    join
+        reviews r3_0 
+            on r3_0.purchase_id=p1_0.review_id 
+    where
+        r3_0.rating=1
+Hibernate: 
+    select
+        r1_0.route_id,
+        r1_0.maxnumberusers,
+        r1_0.name,
+        r1_0.price,
+        r1_0.totalkm 
+    from
+        routes r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.route_route_id=r1_0.route_id 
+    left join
+        reviews r3_0 
+            on r3_0.purchase_id=p1_0.review_id 
+    group by
+        r1_0.route_id 
+    order by
+        avg(r3_0.rating) desc 
+    limit
+        ?
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    where
+        p1_0.date>=? 
+        and p1_0.date<=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    where
+        p1_0.date>=? 
+        and p1_0.date<=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        r1_0.review_id,
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        r3_0.route_id,
+        r3_0.maxnumberusers,
+        r3_0.name,
+        r3_0.price,
+        r3_0.totalkm,
+        p1_0.totalPrice,
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id,
+        r1_0.comment,
+        p3_0.purchase_id,
+        p3_0.code,
+        p3_0.date,
+        p3_0.review_id,
+        r5_0.route_id,
+        r5_0.maxnumberusers,
+        r5_0.name,
+        r5_0.price,
+        r5_0.totalkm,
+        p3_0.totalPrice,
+        u2_0.user_id,
+        u2_0.user_type,
+        u2_0.active,
+        u2_0.birthdate,
+        u2_0.email,
+        u2_0.name,
+        u2_0.password,
+        u2_0.phoneNumber,
+        u2_0.username,
+        u2_1.expedient,
+        u2_2.education,
+        u2_1.user_id,
+        u2_2.user_id,
+        r1_0.rating 
+    from
+        reviews r1_0 
+    left join
+        purchases p1_0 
+            on p1_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r3_0 
+            on r3_0.route_id=p1_0.route_route_id 
+    left join
+        (users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id) 
+        on u1_0.user_id=p1_0.user_id 
+    left join
+        purchases p3_0 
+            on p3_0.purchase_id=r1_0.purchase_id 
+    left join
+        routes r5_0 
+            on r5_0.route_id=p3_0.route_route_id 
+    left join
+        (users u2_0 
+    left join
+        driverusers u2_1 
+            on u2_0.user_id=u2_1.user_id 
+    left join
+        tourguideusers u2_2 
+            on u2_0.user_id=u2_2.user_id) 
+        on u2_0.user_id=p3_0.user_id 
+    where
+        r1_0.purchase_id=?
+Hibernate: 
+    select
+        u1_0.user_id,
+        u1_0.user_type,
+        u1_0.active,
+        u1_0.birthdate,
+        u1_0.email,
+        u1_0.name,
+        u1_0.password,
+        u1_0.phoneNumber,
+        u1_0.username,
+        u1_1.expedient,
+        u1_2.education,
+        u1_1.user_id,
+        u1_2.user_id 
+    from
+        users u1_0 
+    left join
+        driverusers u1_1 
+            on u1_0.user_id=u1_1.user_id 
+    left join
+        tourguideusers u1_2 
+            on u1_0.user_id=u1_2.user_id 
+    where
+        u1_0.user_id=?
+Hibernate: 
+    select
+        p1_0.purchase_id,
+        p1_0.code,
+        p1_0.date,
+        p1_0.review_id,
+        p1_0.route_route_id,
+        p1_0.totalPrice,
+        p1_0.user_id 
+    from
+        purchases p1_0 
+    where
+        p1_0.date>=? 
+        and p1_0.date<=?
+[ERROR] Tests run: 14, Failures: 2, Errors: 1, Skipped: 0, Time elapsed: 3.463 s <<< FAILURE! -- in unlp.info.bd2.ToursQuerysTests
+[ERROR] unlp.info.bd2.ToursQuerysTests.getRoutesWithStopTest -- Time elapsed: 0.046 s <<< ERROR!
+org.hibernate.query.QueryArgumentException: Argument [1] of type [java.lang.Long] did not match parameter type [unlp.info.bd2.model.Stop (n/a)]
+	at org.hibernate.query.spi.QueryParameterBindingValidator.validate(QueryParameterBindingValidator.java:85)
+	at org.hibernate.query.spi.QueryParameterBindingValidator.validate(QueryParameterBindingValidator.java:32)
+	at org.hibernate.query.internal.QueryParameterBindingImpl.validate(QueryParameterBindingImpl.java:362)
+	at org.hibernate.query.internal.QueryParameterBindingImpl.setBindValue(QueryParameterBindingImpl.java:137)
+	at org.hibernate.query.spi.AbstractCommonQueryContract.setParameter(AbstractCommonQueryContract.java:835)
+	at org.hibernate.query.spi.AbstractSelectionQuery.setParameter(AbstractSelectionQuery.java:900)
+	at org.hibernate.query.sqm.internal.QuerySqmImpl.setParameter(QuerySqmImpl.java:1258)
+	at org.hibernate.query.sqm.internal.QuerySqmImpl.setParameter(QuerySqmImpl.java:140)
+	at unlp.info.bd2.repositories.ToursRepository.getRoutesWithStop(ToursRepository.java:199)
+	at unlp.info.bd2.services.ToursServiceImpl.getRoutesWithStop(ToursServiceImpl.java:234)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.aop.support.AopUtils.invokeJoinpointUsingReflection(AopUtils.java:351)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.invokeJoinpoint(ReflectiveMethodInvocation.java:196)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:163)
+	at org.springframework.transaction.interceptor.TransactionInterceptor$1.proceedWithInvocation(TransactionInterceptor.java:123)
+	at org.springframework.transaction.interceptor.TransactionAspectSupport.invokeWithinTransaction(TransactionAspectSupport.java:391)
+	at org.springframework.transaction.interceptor.TransactionInterceptor.invoke(TransactionInterceptor.java:119)
+	at org.springframework.aop.framework.ReflectiveMethodInvocation.proceed(ReflectiveMethodInvocation.java:184)
+	at org.springframework.aop.framework.JdkDynamicAopProxy.invoke(JdkDynamicAopProxy.java:220)
+	at jdk.proxy2/jdk.proxy2.$Proxy81.getRoutesWithStop(Unknown Source)
+	at unlp.info.bd2.ToursQuerysTests.getRoutesWithStopTest(ToursQuerysTests.java:119)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursQuerysTests.getServiceNoAddedToPurchasesTest -- Time elapsed: 0.025 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <2> but was: <1>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:150)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:145)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:531)
+	at unlp.info.bd2.ToursQuerysTests.getServiceNoAddedToPurchasesTest(ToursQuerysTests.java:159)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[ERROR] unlp.info.bd2.ToursQuerysTests.getMostDemandedServiceTest -- Time elapsed: 0.018 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: expected: <souvenir t-shirt> but was: <Gaucho Day Local Bakery>
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:182)
+	at org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:177)
+	at org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:1145)
+	at unlp.info.bd2.ToursQuerysTests.getMostDemandedServiceTest(ToursQuerysTests.java:152)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1597)
+
+[INFO] 
+[INFO] Results:
+[INFO] 
+[ERROR] Failures: 
+[ERROR]   ToursApplicationTests.createAndGetRoutesAndStopsTest:118 expected: <2> but was: <0>
+[ERROR]   ToursApplicationTests.createAndGetSupplierAndService:186 expected: <true> but was: <false>
+[ERROR]   ToursApplicationTests.createAndGetUserTest:75 expected: <true> but was: <false>
+[ERROR]   ToursApplicationTests.deleteUserTest:297 expected: <true> but was: <false>
+[ERROR]   ToursApplicationTests.updateUserTest:105 expected: <true> but was: <false>
+[ERROR]   ToursQuerysTests.getMostDemandedServiceTest:152 expected: <souvenir t-shirt> but was: <Gaucho Day Local Bakery>
+[ERROR]   ToursQuerysTests.getServiceNoAddedToPurchasesTest:159 expected: <2> but was: <1>
+[ERROR] Errors: 
+[ERROR]   ToursApplicationTests.addReviewToPurchaseTest:285 » NoResult No result found for query [from Purchase p where p.code = :pcode]
+[ERROR]   ToursApplicationTests.assignWorkersToRoutesTest:155 » NoResult No result found for query [FROM DriverUser d WHERE d.username = :username]
+[ERROR]   ToursApplicationTests.createAndGetPurchaseTest:239 » NoResult No result found for query [from Purchase p where p.code = :pcode]
+[ERROR]   ToursApplicationTests.removePurchaseAndItems:270 » NoResult No result found for query [from Purchase p where p.code = :pcode]
+[ERROR]   ToursQuerysTests.getRoutesWithStopTest:119 » QueryArgument Argument [1] of type [java.lang.Long] did not match parameter type [unlp.info.bd2.model.Stop (n/a)]
+[INFO] 
+[ERROR] Tests run: 24, Failures: 7, Errors: 5, Skipped: 0
+[INFO] 
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD FAILURE
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  22.892 s
+[INFO] Finished at: 2024-04-24T00:25:05-03:00
+[INFO] ------------------------------------------------------------------------
+[ERROR] Failed to execute goal org.apache.maven.plugins:maven-surefire-plugin:3.1.2:test (default-test) on project tp: There are test failures.
+[ERROR] 
+[ERROR] Please refer to C:\Users\MorgothAOE\Desktop\BD2\BD2-Tours\target\surefire-reports for the individual test results.
+[ERROR] Please refer to dump files (if any exist) [date].dump, [date]-jvmRun[N].dump and [date].dumpstream.
+[ERROR] -> [Help 1]
+[ERROR] 
+[ERROR] To see the full stack trace of the errors, re-run Maven with the -e switch.
+[ERROR] Re-run Maven using the -X switch to enable full debug logging.
+[ERROR] 
+[ERROR] For more information about the errors and possible solutions, please read the following articles:
+[ERROR] [Help 1] http://cwiki.apache.org/confluence/display/MAVEN/MojoFailureException

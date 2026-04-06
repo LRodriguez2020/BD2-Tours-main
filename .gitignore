@@ -1,0 +1,9 @@
+# Root
+target/
+
+# IDE Specific
+.vscode/
+
+# MacOS
+.DS_Store
+.byebug_history
